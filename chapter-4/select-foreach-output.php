@@ -1,10 +1,16 @@
+<?php require '../header.php'; ?>
+<?php require 'select-foreach-data.php'; ?>
 <?php
-require '../header.php';
+// color が適切かどうかをチェックする
+$selected_color = $_REQUEST['color'];
+
+// in_array(A, B)
+// 配列Bの中に、Aがあるかどうかを調べる
+if (in_array($selected_color, $color)) {
+    echo '色は';
+    echo $selected_color;
+}else{
+    echo '色を選択してください。';
+}
 ?>
-<?php
-echo '色は、';
-echo $_REQUEST['color'] , 'です。';
-?>
-<?php
-require '../footer.php';
-?>
+<?php require '../footer.php'; ?>

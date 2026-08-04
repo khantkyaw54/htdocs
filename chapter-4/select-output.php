@@ -1,6 +1,7 @@
 <?php
 require '../header.php';
 ?>
+<?php require 'select-data.php'; ?>
 <?php
 // switch ($_REQUEST['seat']) {
 
@@ -16,13 +17,18 @@ require '../header.php';
 
 // }
 
-if ($_REQUEST['seat'] === '指定') {
-    echo 'you chose 指定.';
-} elseif ($_REQUEST['seat'] === 'グリーン') {
-    echo 'you chose グリーン.';
-} else {
-    echo 'you chose 自由.';
-}
+// if ($_REQUEST['seat'] === 'A席') {
+//     echo 'you chose A席.';
+// } elseif ($_REQUEST['seat'] === 'B席') {
+//     echo 'you chose B席.';
+// } elseif ($_REQUEST['seat'] === 'C席') {
+//     echo 'you chose C席.';
+// } else {
+//     echo 'you chose 未選択.';
+// }
+
+$seat = $_REQUEST['seat'];
+echo $seats[$seat] . "円の席を選択しました。";
 
 
 ?>

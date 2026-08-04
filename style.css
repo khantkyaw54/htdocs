@@ -1,16 +1,358 @@
 @charset "UTF-8";
 
-body {
-	background-color: white;
-	background-image: url(./images/logo.png);
-	background-size: 70px 70px;
-	background-repeat: repeat-y;
+:root {
+	--ink: #172033;
+	--muted: #667085;
+	--line: #e6e9ef;
+	--canvas: #f6f7fb;
+	--surface: #ffffff;
+	--navy: #14213d;
+	--accent: #e86b3c;
+	--accent-dark: #c94f25;
+	--shadow: 0 18px 50px rgba(30, 41, 59, .08);
+}
 
-	padding-left: 70px;
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--canvas);
+	color: var(--ink);
+	font-family: "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+	font-size: 15px;
+	line-height: 1.65;
+}
+
+a {
+	color: #264f9e;
+	text-underline-offset: 3px;
+}
+
+a:hover {
+	color: var(--accent-dark);
+}
+
+.app-shell {
+	width: min(1120px, calc(100% - 40px));
+	margin: 0 auto;
+}
+
+.site-header {
+	padding: 34px 0 18px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.brand {
+	color: var(--navy);
+	text-decoration: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.brand-mark {
+	display: grid;
+	place-items: center;
+	width: 38px;
+	height: 38px;
+	border-radius: 12px;
+	background: var(--accent);
+	color: #fff;
+	font-size: 20px;
+	box-shadow: 0 8px 18px rgba(232, 107, 60, .25);
+}
+
+.brand-name {
+	font-weight: 800;
+	letter-spacing: .08em;
+	font-size: 17px;
+}
+
+.brand small {
+	display: block;
+	color: var(--muted);
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: .16em;
+}
+
+main {
+	padding: 12px 0 42px;
+}
+
+h1,
+h2,
+h3 {
+	color: var(--navy);
+	line-height: 1.25;
+	margin: 0 0 20px;
+}
+
+h1 {
+	font-size: clamp(26px, 4vw, 38px);
+}
+
+h2 {
+	font-size: 24px;
+}
+
+h3 {
+	font-size: 19px;
+}
+
+p {
+	margin: 0 0 14px;
+}
+
+hr {
+	height: 1px;
+	border: 0;
+	background: var(--line);
+	margin: 26px 0;
+}
+
+.menu-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 30px;
+	padding: 6px;
+	background: rgba(255, 255, 255, .82);
+	border: 1px solid var(--line);
+	border-radius: 14px;
+	box-shadow: 0 10px 26px rgba(30, 41, 59, .06);
+	backdrop-filter: blur(10px);
+}
+
+.menu-list a {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	min-height: 38px;
+	padding: 8px 14px;
+	border-radius: 9px;
+	color: #5a667b;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: .01em;
+	transition: color .2s ease, background .2s ease, transform .2s ease;
+}
+
+.menu-list a:hover {
+	background: #eef2f8;
+	color: var(--navy);
+	transform: translateY(-1px);
+}
+
+.menu-list a[aria-current="page"] {
+	background: var(--navy);
+	color: #fff;
+	box-shadow: 0 4px 10px rgba(20, 33, 61, .2);
+}
+
+.menu-list a[aria-current="page"]::before {
+	content: "";
+	width: 5px;
+	height: 5px;
+	margin-right: 7px;
+	border-radius: 50%;
+	background: #f5ae87;
+}
+
+form {
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+	padding: clamp(20px, 4vw, 32px);
+	margin: 0 auto 20px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+select {
+	width: min(100%, 380px);
+	min-height: 42px;
+	margin: 5px 0 12px;
+	padding: 9px 12px;
+	color: var(--ink);
+	background: #fff;
+	border: 1px solid #cdd4df;
+	border-radius: 8px;
+	font: inherit;
+	transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus,
+select:focus {
+	outline: 0;
+	border-color: #6084c5;
+	box-shadow: 0 0 0 4px rgba(96, 132, 197, .14);
+}
+
+input[type="submit"] {
+	appearance: none;
+	border: 0;
+	border-radius: 8px;
+	padding: 11px 18px;
+	background: var(--navy);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+	transition: transform .2s, background .2s;
+}
+
+input[type="submit"]:hover {
+	background: #243b67;
+	transform: translateY(-1px);
+}
+
+input[value="カートに追加"] {
+	background: var(--accent);
+}
+
+input[value="カートに追加"]:hover {
+	background: var(--accent-dark);
+}
+
+.submit-button {
+	margin-left: 8px;
+}
+
+.password-input,
+.login-input,
+.search-input {
+	margin-left: 12px;
+}
+
+table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	overflow: hidden;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+}
+
+th {
+	padding: 13px 16px;
+	color: #f7f9ff;
+	background: var(--navy);
+	text-align: left;
+	font-size: 13px;
+	letter-spacing: .04em;
+}
+
+td {
+	padding: 15px 16px;
+	border-bottom: 1px solid var(--line);
+	vertical-align: middle;
+}
+
+tr:last-child td {
+	border-bottom: 0;
+}
+
+tbody tr:hover,
+table tr:not(:first-child):hover {
+	background: #fafbfe;
+}
+
+img {
+	display: block;
+	width: 100%;
+	max-width: 440px;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	border-radius: 16px;
+	box-shadow: var(--shadow);
+}
+
+.product-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(280px, .8fr);
+	align-items: start;
+	gap: clamp(24px, 5vw, 56px);
+	margin: 12px 0 30px;
+}
+
+.product-grid form {
+	width: 100%;
+	margin: 0;
+}
+
+a[href*="delete"] {
+	color: #b42318;
+	font-weight: 700;
 }
 
 footer {
-	background-color: saddlebrown;
-	margin: 20px 0px 0px -10px;
-	padding: 10px;
+	margin: 12px 0 32px;
+	padding: 18px;
+	color: var(--muted);
+	background: #000;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	text-align: center;
+	font-size: 13px;
+}
+
+@media (max-width: 640px) {
+	.app-shell {
+		width: min(100% - 28px, 1120px);
+	}
+
+	.site-header {
+		padding-top: 22px;
+	}
+
+	.brand-name {
+		font-size: 15px;
+	}
+
+	.menu-list {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 4px;
+	}
+
+	.menu-list a {
+		justify-content: center;
+		padding-inline: 8px;
+		font-size: 12px;
+	}
+
+	.product-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.product-grid img {
+		max-width: none;
+	}
+
+	.password-input,
+	.login-input,
+	.search-input {
+		display: block;
+		margin-left: 0;
+	}
+
+	.submit-button {
+		margin: 4px 0 0;
+	}
+	
+
+
 }

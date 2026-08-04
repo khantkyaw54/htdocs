@@ -1,6 +1,7 @@
 <?php
 require '../header.php';
 ?>
+<?php require 'radio-data.php'; ?>
 <?php
 // switch ($_REQUEST['meal']) {
 //     case '和食':

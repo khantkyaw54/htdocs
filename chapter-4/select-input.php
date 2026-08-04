@@ -1,12 +1,13 @@
 <?php require '../header.php'; ?>
-    <?php ?>
+    <?php require 'select-data.php'; ?>
     <form action="select-output.php" medthod="post" >
         <select name="seat" >
-            <option value="自由">自由</option>
+                <?php
+                foreach ($seats as $key => $value) {
+                    echo "<option value='{$key}'>{$key}</option>";
+                }
+                ?>
 
-                <option value="指定">指定</option>
-                <option value="グリーン">グリーン</option>
-        </select>
 
             <input type="submit" value="送信">
 

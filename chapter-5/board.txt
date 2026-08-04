@@ -1,1 +1,1 @@
-["khant","khant","kyaw","khant"]
+["khant","khant","kyaw","khant","khant","kyaw","\u8aac\u660e\u4f1a","setsumeikai"]

@@ -1,22 +1,20 @@
 <?php require '../header.php'; ?>
-    <?php ?>
-    <form action="select-foreach-output.php" medthod="post" >
-        <select name="color" >
+<?php require 'select-foreach-data.php'; ?>
 
-                <?php
-                // $color = ['赤', '青', '緑', '黄', '紫' , '黒', '白' , '灰色' ]; // new style array
-                $color = array('赤', '青', '緑', '黄', '紫' , '黒', '白' , '灰色' );// wordpress
-                foreach ($color as $c) {
-                        echo '<option value="' , $c , '">' , $c , '</option>';
-                }
-                ?>
+<form action="select-foreach-output.php" method="post">
+    <select name="color">
+        <?php
+        // 色を表示する
+        foreach($color as $c) {
+            // $c に、$color の各要素が順に入る
+            echo '<option value="', $c ,'">', $c ,'</option>';
+        }
+        ?>
 
-
-
-
-        </select>
-
-            <input type="submit" value="送信">
-
-    </form>
+        foreach(元の配列 as 要素一個ずつ){
+            各要素の処理をかく
+        }
+    </select>
+<p><input type="submit" value="確定"></p>
+</form>
 <?php require '../footer.php'; ?>
